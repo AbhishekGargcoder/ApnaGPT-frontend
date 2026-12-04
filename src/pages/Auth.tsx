@@ -15,7 +15,12 @@ export default function Auth() {
     setLoadingProvider(provider);
     setAuthError(null);
     try {
-      const { error } = await supabase.auth.signInWithOAuth({ provider });
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider,
+        options: {
+          redirectTo: window.location.origin,
+        },
+      });
       if (error) setAuthError(error.message);
     } catch {
       setAuthError('We could not start sign in. Please try again.');
